@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bs72ogkvdd7d6"]
+
+[ext_resource type="Script" uid="uid://bgut202jjab6x" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
+albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ucva2"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
+radius = 0.4
+height = 1.8
+
+[node name="ProtoController" type="CharacterBody3D" unique_id=63994551]
+script = ExtResource("1_ucva2")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1610784263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_iof21")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ucva2")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=2056592663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_iof21")
+
+[node name="Head" type="Node3D" parent="." unique_id=400368090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="look" type="RayCast3D" parent="Head" unique_id=17525027]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -3)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1344239344]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=155135411]
+
+[node name="BoxContainer" type="BoxContainer" parent="CanvasLayer" unique_id=528715545]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.5
+offset_top = 312.0
+offset_right = 57.5
+offset_bottom = 352.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="CanvasLayer/BoxContainer" unique_id=2055560609]
+layout_mode = 2
+text = "E to play poker"
+
+[node name="PokerMenu" type="Control" parent="CanvasLayer" unique_id=1509368673]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 946.0
+offset_top = 971.0
+offset_right = 986.0
+offset_bottom = 1011.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PokerMenu" unique_id=2140858014]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -31.0
+offset_right = 111.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BR" type="Button" parent="CanvasLayer/PokerMenu/HBoxContainer" unique_id=2083320428]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Bet/Raise"
+
+[node name="F" type="Button" parent="CanvasLayer/PokerMenu/HBoxContainer" unique_id=2040067398]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Fold"
+
+[node name="CC" type="Button" parent="CanvasLayer/PokerMenu/HBoxContainer" unique_id=1456945940]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Check/Call"

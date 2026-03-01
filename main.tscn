@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://ba8sooah4e8oi"]
+
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://b0ahccjdjng0n" path="res://table.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://leeuckor7dbs" path="res://table_a.gd" id="2_h2yge"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(0.5858467, 1.8049031e-06, 4.3317675e-07, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+transparency = 1
+albedo_color = Color(0.18039216, 0.18039216, 0.18039216, 0.98039216)
+roughness = 0.46
+refraction_enabled = true
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_ig7tw"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.42745098)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.28485027, 0.28485027, 0.28485027, 1)
+metallic = 0.55
+
+[node name="Main" type="Node3D" unique_id=1642194009]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1135087957]
+environment = SubResource("Environment_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1810517386]
+transform = Transform3D(-0.8660254, -0.43301278, 0.24999999, 2.7805946e-08, 0.49999994, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 20.4, 0)
+shadow_enabled = true
+
+[node name="floor" type="CSGBox3D" parent="." unique_id=819779998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.1, 0.1)
+material_override = SubResource("StandardMaterial3D_h2yge")
+use_collision = true
+size = Vector3(100, 1, 100)
+
+[node name="walls" type="CSGCombiner3D" parent="." unique_id=252682908]
+use_collision = true
+
+[node name="wall 4" type="CSGBox3D" parent="walls" unique_id=1264590430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.964, 5.6, -0.01800114)
+size = Vector3(1, 10, 50.600002)
+
+[node name="door" type="CSGBox3D" parent="walls/wall 4" unique_id=764684755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01599884, -2.6, -0.619)
+operation = 2
+size = Vector3(1.4, 5, 3)
+
+[node name="wall 1" type="CSGBox3D" parent="walls" unique_id=260567388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.018, 5.6, 0.191)
+size = Vector3(1, 10, 50)
+
+[node name="wall 2" type="CSGBox3D" parent="walls" unique_id=2126261430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.101999, 5.6, -25.237)
+size = Vector3(50.9, 10, 1)
+
+[node name="wal 3" type="CSGBox3D" parent="walls" unique_id=827262216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.352, 5.6, 25.695)
+size = Vector3(50, 10, 1)
+
+[node name="ProtoController" parent="." unique_id=604623956 groups=["player"] instance=ExtResource("1_ig7tw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.800001, 0.6, -1)
+can_sprint = true
+can_freefly = true
+
+[node name="Glaswall" type="CSGCombiner3D" parent="." unique_id=1742479595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 1.6, 0)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Glaswall" unique_id=982867844]
+size = Vector3(1, 2, 30)
+material = SubResource("StandardMaterial3D_ig7tw")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Glaswall" unique_id=149565603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+size = Vector3(1, 8, 30)
+material = SubResource("ORMMaterial3D_ig7tw")
+
+[node name="table a" type="CSGCombiner3D" parent="." unique_id=648988953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1.1, 12)
+material_override = SubResource("StandardMaterial3D_0xm2m")
+use_collision = true
+script = ExtResource("2_h2yge")
+
+[node name="table" type="CSGCylinder3D" parent="table a" unique_id=883578258]
+radius = 2.5
+height = 1.0
+sides = 64
+
+[node name="Camera3D" type="Camera3D" parent="table a" unique_id=64108124]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 3, 0)
+
+[node name="table" type="CSGCombiner3D" parent="." unique_id=396878492]
+material_override = SubResource("StandardMaterial3D_0xm2m")
+use_collision = true
+script = ExtResource("2_0xm2m")
+
+[node name="stage" type="CSGCylinder3D" parent="table" unique_id=1491510321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.5, 1, 0)
+use_collision = true
+radius = 13.183
+height = 1.0
+sides = 64
+
+[node name="table c" type="CSGCylinder3D" parent="table" unique_id=618316810]
+transform = Transform3D(0.9999942, 0.0023614145, -0.0024582143, -0.0023562792, 0.9999951, 0.0020898315, 0.0024631368, -0.002084027, 0.99999475, -13, 1.1, -12)
+radius = 2.5
+height = 1.0
+sides = 64
+
+[node name="table b" type="CSGCylinder3D" parent="table" unique_id=408204605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.800001, 1.1000009, 9.536743e-07)
+radius = 2.5
+height = 1.0
+sides = 64
